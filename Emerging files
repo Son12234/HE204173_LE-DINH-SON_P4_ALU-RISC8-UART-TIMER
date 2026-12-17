@@ -1,0 +1,38 @@
+Using these commands to merge files:
+bash <<'BASH'
+set -euo pipefail
+
+DIR="/mnt/c/Users/admin/OneDrive/Documents/GitHub/HE204173_LE-DINH-SON_P4_ALU-RISC8-UART-TIMER/P4_FULL_PROJECT_PARTS"
+
+FILE="LE_DINH_SON-HE204173-RISC8-UART-TIMER_COMPLETE_2026-12-07.zip"
+
+OUT="/mnt/c/Users/admin/Downloads/P4_RESTORED"
+
+cd "$DIR"
+
+mkdir -p "$OUT"
+
+test ! -e "$OUT/$FILE" || {
+    echo "ERROR: Output ZIP already exists"
+    exit 1
+}
+
+echo "===== MERGING FILES ====="
+
+cat "$FILE".part_???? > "$OUT/$FILE"
+
+echo "===== VERIFYING SHA256 ====="
+
+cd "$OUT"
+
+sha256sum -c "$DIR/$FILE.sha256"
+
+echo "===== RESTORE COMPLETE ====="
+
+ls -lh "$FILE"
+
+echo "MERGE_STATUS=PASS"
+echo "DATA_INTEGRITY=PASS"
+
+explorer.exe "$(wslpath -w "$OUT")" || true
+BASH
